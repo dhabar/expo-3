@@ -1,12 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React from 'react'
+import { StyleSheet } from 'react-native'
 import '../global.css'
+import {  Stack } from 'expo-router'
 
 const layout = () => {
   return (
-    <View>
-      <Text className="text-red-600">_layout</Text>
-    </View>
+    <Stack screenOptions={{headerShown:false}}/>
   )
 }
 
