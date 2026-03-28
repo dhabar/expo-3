@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router'
 import { StatusBar } from 'expo-status-bar'
 import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native'
 import OnboardingSwiper from 'react-native-onboarding-swiper'
+import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const Onboarding = () => {
 
@@ -16,7 +17,7 @@ const Onboarding = () => {
   const DoneButton = (props) => {
     return (
       <TouchableOpacity {...props} style={{ marginRight: 15 }}>
-        <Text style={{ fontSize: 16, fontWeight: "bold" }}>Done</Text>
+        <Text style={{ fontSize: 18, fontWeight: "bold" }}>Done</Text>
       </TouchableOpacity>
     )
   }
@@ -29,24 +30,24 @@ const Onboarding = () => {
         onDone={handleDone}
         onSkip={handleDone}
         DoneButtonComponent={DoneButton}
-        containerStyles={{ padding: 20 }}
+        
 
         pages={[
           {
-            backgroundColor: '#A2D2FF',
-            image: <MaterialIcons name="search" size={64} color="#333" />,
+            backgroundColor: '#667eea',
+            image: <Image source={require('../assets/prod.png')} style={styles.image} />,
             title: "Discover Great Products",
             subtitle: "Browse thousands of products from many categories.",
           },
           {
-            backgroundColor: '#B7E4C7',
-            image: <View><Text>Cart</Text></View>,
+            backgroundColor: '#4facfe',
+            image: <Image source={require('../assets/cart.png')} style={styles.image} />,
             title: "Add Items to Your Cart",
             subtitle: "Save products you love and manage them easily.",
           },
           {
-            backgroundColor: '#FFD6A5',
-            image: <View><Text>Delivery</Text></View>,
+            backgroundColor: '#ff9a9e',
+            image: <Image source={require('../assets/delivery.png')} style={styles.image} />,
             title: "Fast & Reliable Delivery",
             subtitle: "Get your orders delivered quickly to your door.",
           }
@@ -62,5 +63,9 @@ export default Onboarding
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  image: {
+    width: 200,
+    height: 200 
   }
 })
